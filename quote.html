@@ -27,7 +27,7 @@
 <img src="icon-180.png" width="48" height="48" alt="">
 <span class="brand-text"><span class="brand-name">Archer Marking</span><span class="brand-sub">Industrial ID · Houston</span></span>
 </a>
-<nav class="site-nav" aria-label="Main"><a href="products.html">Products</a><a href="how-to-order.html">How to order</a><a href="about.html">About</a><a class="btn btn-small" href="quote.html" aria-current="page">Request a quote</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="products.html">Products</a><a href="how-to-order.html">How to order</a><a href="about.html">About</a><a href="valve-schedule.html">Valve chart builder</a><a class="btn btn-small" href="quote.html" aria-current="page">Request a quote</a></nav>
 </div>
 </header>
 <main id="main">
@@ -35,7 +35,7 @@
 <div class="wrap">
 <div class="label label-brass">Request a quote</div>
 <h1>Tell us what you need</h1>
-<p class="lead">You'll hear back with a price and turnaround, usually within one business day. Have a spreadsheet or drawings? Email them to <a href="mailto:quotes@archermarking.com">quotes@archermarking.com</a> and mention your company name.</p>
+<p class="lead">You'll hear back with a price and turnaround, usually within one business day. Have your own spreadsheet? Attach it below or <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you">email it to us</a>. Drawings or PDFs? Email them to <a href="mailto:quotes@archermarking.com">quotes@archermarking.com</a> and mention your company name.</p>
 </div>
 </section>
 
@@ -75,6 +75,11 @@
 </select></div>
 <div class="field"><label for="needed">Needed by</label><input id="needed" name="needed_by" type="date"></div>
 </div>
+<div class="field"><label for="list-file">Already have a valve or tag list? Attach it (optional)</label>
+<input id="list-file" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+<p class="form-note" id="list-msg" role="status" aria-live="polite" style="font-size:14px;margin:6px 0 0">Excel or CSV. We read your file right here in the page and send the list with your request. Want to clean it up first? <a href="valve-schedule.html">Open it in our valve chart builder</a>.</p>
+<p style="font-size:14px;margin:6px 0 0"><strong>Have your own spreadsheet?</strong> <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you">Email it to us</a> at quotes@archermarking.com and we'll quote from it.</p>
+<textarea name="attached_list" id="attached-list" hidden></textarea><input type="hidden" name="attached_file" id="attached-file"></div>
 <div class="field"><label for="details">Project details</label><textarea id="details" name="details" rows="5" placeholder="Tag size, text, project name, delivery location, anything else we should know"></textarea></div>
 <button class="btn btn-brass" type="submit">Send request</button>
 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -111,10 +116,28 @@
 </div>
 <div>
 <div class="label">Pages</div>
-<p><a href="products.html">Products</a><br><a href="how-to-order.html">How to order</a><br><a href="about.html">About</a><br><a href="quote.html">Request a quote</a></p>
+<p><a href="products.html">Products</a><br><a href="how-to-order.html">How to order</a><br><a href="about.html">About</a><br><a href="valve-schedule.html">Free valve chart builder</a><br><a href="quote.html">Request a quote</a></p>
 </div>
 </div>
 <div class="wrap footer-legal">© 2026 Archer Marking LLC, a Texas limited liability company.</div>
 </footer>
+<script src="valve-import.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('list-file'),msg=document.getElementById('list-msg'),ta=document.getElementById('attached-list'),fn=document.getElementById('attached-file');
+  var orig=msg.innerHTML;
+  inp.addEventListener('change',function(){
+    var f=inp.files[0];ta.value='';fn.value='';
+    if(!f){msg.innerHTML=orig;return}
+    msg.textContent='Reading '+f.name+'…';
+    window.amReadSheet(f).then(function(r){
+      if(!r.rows.length){msg.textContent='That file looks empty. Try another, or describe the tags below.';return}
+      var rows=r.rows.slice(0,2000);ta.value=window.amRowsToCsv(rows);fn.value=f.name+(r.sheet?' ('+r.sheet+')':'');
+      msg.textContent='Attached '+f.name+': '+rows.length+' rows. They will be sent with your request.';
+    }).catch(function(e){msg.textContent=e&&e.message==='big'?'That file is over 10 MB. Save just the valve list as a CSV and try again.':'We couldn\'t read that file. Save it as .xlsx or .csv, or email it to quotes@archermarking.com.';});
+  });
+  document.getElementById('quote-form').addEventListener('reset',function(){ta.value='';fn.value='';msg.innerHTML=orig});
+})();
+</script>
 </body>
 </html>
