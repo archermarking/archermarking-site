@@ -1,0 +1,158 @@
+/* Archer Marking — site styles */
+@font-face{font-family:"Oswald";font-weight:500;font-display:swap;src:url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Oswald";font-weight:700;font-display:swap;src:url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  --paper:#F4F2EE; --ink:#1B1E21; --steel:#E3E5E7; --steel-dark:#C7CBCF;
+  --muted:#4A4F55; --brass:#C9A46E; --brass-dark:#8A6A35; --line:#1B1E21;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{color:#000}
+h1,h2,h3{font-family:"Oswald",Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,5vw,4rem)}
+h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+h3{font-size:1.35rem;letter-spacing:.03em}
+h3 a{text-decoration:none}
+h3 a:hover{text-decoration:underline}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+:focus-visible{outline:3px solid var(--brass-dark);outline-offset:2px}
+
+.label{font:600 .8rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.label-brass{color:var(--brass)}
+
+/* Header */
+.site-header{background:var(--paper);border-bottom:3px solid var(--ink)}
+.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font:700 1.45rem/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.brand-sub{font:500 .72rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.site-nav a{font:500 1rem/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:12px 0}
+.site-nav a[aria-current="page"]:not(.btn){border-bottom:3px solid var(--brass-dark)}
+.site-nav a:hover{text-decoration:underline}
+
+/* Buttons */
+.btn{display:inline-block;font:500 1.05rem/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:15px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;min-height:48px}
+.btn:hover{background:#000;color:#fff}
+.site-nav .btn-small{padding:12px 16px;color:var(--paper)}
+.site-nav .btn-small:hover{color:#fff;text-decoration:none}
+.btn-brass{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.btn-brass:hover{background:#D8B783;border-color:#D8B783;color:var(--ink)}
+.btn-ghost{background:transparent;border-color:var(--steel-dark);color:var(--paper)}
+.btn-ghost:hover{background:var(--paper);color:var(--ink)}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--paper);padding:72px 0}
+.hero h1{color:var(--paper);max-width:14ch}
+.hero .lead{color:#D9DCDF;max-width:46ch}
+.hero-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px}
+.hero-grid>div{flex:999 1 480px}
+.hero-logo{flex:0 1 300px;width:300px;filter:drop-shadow(0 0 0 transparent)}
+.lead{font-size:1.18rem;line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+.page-head{background:var(--ink);color:var(--paper);padding:56px 0}
+.page-head h1{color:var(--paper);max-width:20ch}
+.page-head .lead{color:#D9DCDF;max-width:60ch;margin:0}
+.page-head a{color:var(--brass)}
+
+/* Bands */
+.band{padding:72px 0}
+.band-steel{background:var(--steel)}
+.band-dark{background:var(--ink);color:var(--paper)}
+.band-dark h2{color:var(--paper)}
+.band-dark p{color:#D9DCDF;margin:0}
+
+/* Cards with tag-hole detail */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:28px}
+.card{background:#fff;border:2px solid var(--ink);padding:44px 26px 26px;position:relative}
+.card.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border:3px solid var(--ink);border-radius:50%;background:var(--paper)}
+.card p{margin:0;color:#2B2F33}
+
+/* Steps */
+.steps{list-style:none;counter-reset:s;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.steps li{counter-increment:s;background:#fff;border:2px solid var(--ink);padding:22px 22px 22px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:600 .9rem/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--brass-dark);margin-bottom:12px}
+.steps strong{display:block;font:700 1.15rem/1.2 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+
+/* Two column */
+.two-col{display:flex;flex-wrap:wrap;gap:24px 56px}
+.two-col>div{flex:1 1 300px}
+.two-col>ul{flex:2 1 420px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding:14px 0 14px 34px;border-bottom:1px solid var(--steel-dark);position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;background:var(--brass-dark);transform:rotate(45deg)}
+.serve{font:500 1.25rem/1.6 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0}
+
+/* CTA */
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta>div{flex:1 1 420px}
+
+/* Products */
+.product{display:flex;flex-wrap:wrap;gap:24px 56px}
+.product>div{flex:1 1 320px}
+.specs{flex:1.3 1 380px;margin:0;display:grid;grid-template-columns:minmax(110px,auto) 1fr;border-top:2px solid var(--ink)}
+.specs dt,.specs dd{margin:0;padding:12px 0;border-bottom:1px solid var(--steel-dark)}
+.specs dt{font:600 .78rem/1.6 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-right:16px}
+.soon{display:inline-block;vertical-align:middle;font:600 .7rem/1 "IBM Plex Mono",monospace;letter-spacing:.14em;background:var(--brass);color:var(--ink);padding:6px 8px;margin-left:8px}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--steel-dark);padding:4px 0}
+.faq summary{cursor:pointer;font:600 1.05rem/1.4 "IBM Plex Sans",sans-serif;padding:14px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:#2B2F33}
+
+/* About */
+.prose p{font-size:1.1rem}
+.founder{margin-top:32px;border:2px solid var(--ink);background:#fff;padding:24px}
+.founder-name{font:700 1.6rem/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.founder p{margin:0}
+
+/* Form */
+.quote{background:#fff;border:2px solid var(--ink);padding:28px}
+.field-row{display:flex;flex-wrap:wrap;gap:0 20px}
+.field-row .field{flex:1 1 240px}
+.field{margin-bottom:18px}
+.field label{display:block;font:600 .78rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:400 1rem/1.4 "IBM Plex Sans",sans-serif;padding:12px;border:2px solid #6B7076;background:#fff;color:var(--ink);min-height:48px;border-radius:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+.form-status{margin:14px 0 0;font-weight:600}
+
+/* Footer */
+.site-footer{background:var(--ink);color:#D9DCDF;padding:56px 0 24px;border-top:6px solid var(--brass)}
+.site-footer a{color:#D9DCDF}
+.site-footer a:hover{color:#fff}
+.site-footer .label{color:var(--brass)}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.footer-name{font:700 1.5rem/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--paper);margin-bottom:12px}
+.footer-legal{margin-top:40px;padding-top:20px;border-top:1px solid #3A3F44;font:500 .8rem/1.4 "IBM Plex Mono",monospace;color:#AEB3B8}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero,.page-head{padding:48px 0}
+  .band{padding:52px 0}
+  .hero-logo{width:200px;flex-basis:200px}
+  .specs{grid-template-columns:1fr}
+  .specs dt{border-bottom:0;padding-bottom:0}
+}
+
+/* Stock section */
+.band-dark .card{background:#26292D;border-color:#5A6066;color:var(--paper)}
+.band-dark .card p{color:#D9DCDF}
+.band-dark .card h3{color:var(--paper)}
+.band-dark .card.tag::before{border-color:var(--steel-dark);background:var(--ink)}
+.band-dark .note{margin-top:16px;font:500 .85rem/1.5 "IBM Plex Mono",monospace;color:#AEB3B8}
+.more{margin:22px 0 0;font-weight:600}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote for Valve Tags &amp; Nameplates | Archer Marking</title>
+<meta name="description" content="Request a quote for custom valve tags, equipment ID tags or panel nameplates from Archer Marking in Houston. Tell us what you need and get a price and turnaround fast.">
+<link rel="canonical" href="https://www.archermarking.com/quote.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archer Marking">
+<meta property="og:title" content="Request a Quote for Valve Tags &amp; Nameplates | Archer Marking">
+<meta property="og:description" content="Request a quote for custom valve tags, equipment ID tags or panel nameplates from Archer Marking in Houston. Tell us what you need and get a price and turnaround fast.">
+<meta property="og:url" content="https://www.archermarking.com/quote.html">
+<meta property="og:image" content="https://www.archermarking.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#1B1E21">
+<link rel="preload" href="assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html" aria-label="Archer Marking home">
+<img src="assets/icon-180.png" width="48" height="48" alt="">
+<span class="brand-text"><span class="brand-name">Archer Marking</span><span class="brand-sub">Industrial ID · Houston</span></span>
+</a>
+<nav class="site-nav" aria-label="Main"><a href="products.html">Products</a><a href="how-to-order.html">How to order</a><a href="about.html">About</a><a class="btn btn-small" href="quote.html" aria-current="page">Request a quote</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<div class="label label-brass">Request a quote</div>
+<h1>Tell us what you need</h1>
+<p class="lead">You'll hear back with a price and turnaround, usually within one business day. Have a spreadsheet or drawings? Email them to <a href="mailto:quotes@archermarking.com">quotes@archermarking.com</a> and mention your company name.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap narrow">
+<form class="quote" id="quote-form" action="https://formspree.io/f/mjyypayj" method="POST">
+<div class="field-row">
+<div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="product">Product</label>
+<select id="product" name="product" required>
+<option value="">Choose one</option>
+<option>Valve tags</option>
+<option>Stock numbered tag sets</option>
+<option>Equipment ID tags</option>
+<option>Panel nameplates / legend plates</option>
+<option>Safety or identification labels</option>
+<option>Not sure / mixed order</option>
+</select></div>
+<div class="field"><label for="quantity">Approximate quantity</label><input id="quantity" name="quantity" inputmode="numeric"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="material">Material (if known)</label>
+<select id="material" name="material">
+<option value="">Not sure</option>
+<option>304 stainless steel</option>
+<option>316 stainless steel</option>
+<option>Brass</option>
+<option>Aluminum</option>
+<option>Other / per spec</option>
+</select></div>
+<div class="field"><label for="needed">Needed by</label><input id="needed" name="needed_by" type="date"></div>
+</div>
+<div class="field"><label for="details">Project details</label><textarea id="details" name="details" rows="5" placeholder="Tag size, text, project name, delivery location, anything else we should know"></textarea></div>
+<button class="btn btn-brass" type="submit">Send request</button>
+<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+<script>
+(function(){
+  var form=document.getElementById('quote-form'), status=document.getElementById('form-status');
+  form.addEventListener('submit', function(e){
+    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+      e.preventDefault();
+      status.textContent='This form is not connected yet. Please email quotes@archermarking.com for now.';
+      return;
+    }
+    e.preventDefault();
+    status.textContent='Sending…';
+    fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error(); form.reset(); status.textContent='Thanks! Your request was sent. We will reply within one business day.'; })
+      .catch(function(){ status.textContent='Something went wrong. Please email quotes@archermarking.com instead.'; });
+  });
+})();
+</script>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<div class="footer-name">Archer Marking</div>
+<p>Valve tags, nameplates and safety labels.<br>Houston-based. Shipped fast.</p>
+</div>
+<div>
+<div class="label">Contact</div>
+<p>Houston, Texas<br><a href="tel:+18325261334">832-526-1334</a><br><a href="mailto:quotes@archermarking.com">quotes@archermarking.com</a></p>
+</div>
+<div>
+<div class="label">Pages</div>
+<p><a href="products.html">Products</a><br><a href="how-to-order.html">How to order</a><br><a href="about.html">About</a><br><a href="quote.html">Request a quote</a></p>
+</div>
+</div>
+<div class="wrap footer-legal">© 2026 Archer Marking LLC, a Texas limited liability company.</div>
+</footer>
+</body>
+</html>
