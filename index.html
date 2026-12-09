@@ -3,148 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Custom Valve Tags, Nameplates &amp; Safety Labels in Houston | Archer Marking</title>
-<meta name="description" content="Archer Marking supplies custom etched valve tags, equipment ID tags and panel nameplates from Houston, Texas. Send your valve schedule, approve a proof, and get fast turnaround. Small custom orders welcome.">
-<link rel="canonical" href="https://www.archermarking.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Archer Marking">
-<meta property="og:title" content="Custom Valve Tags, Nameplates &amp; Safety Labels in Houston | Archer Marking">
-<meta property="og:description" content="Archer Marking supplies custom etched valve tags, equipment ID tags and panel nameplates from Houston, Texas. Send your valve schedule, approve a proof, and get fast turnaround. Small custom orders welcome.">
-<meta property="og:url" content="https://www.archermarking.com/">
-<meta property="og:image" content="https://www.archermarking.com/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<title>Valve Schedule Builder | Archer Marking</title>
+<meta name="claude:search" content="A free valve schedule and valve chart builder for contractors. Add valves by system, auto-number tags like CW-001, edit size, type and location, then print the valve chart or copy it as CSV. Includes a button to send the finished list for a valve tag quote. Industrial style with a dark header, brass accents and a framed chart preview.">
+<meta name="description" content="Free valve schedule builder: list your valves, auto-number tags by system, print a clean valve chart, and send the list to Archer Marking for a valve tag quote.">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#1B1E21">
-<link rel="preload" href="oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://www.archermarking.com/#business", "name": "Archer Marking", "legalName": "Archer Marking LLC", "url": "https://www.archermarking.com/", "logo": "https://www.archermarking.com/logo.png", "image": "https://www.archermarking.com/og-image.png", "description": "Houston-based supplier of custom etched valve tags, equipment ID tags, panel nameplates and safety labels for contractors, panel builders and facilities.", "email": "quotes@archermarking.com", "telephone": "832-526-1334", "address": {"@type": "PostalAddress", "addressLocality": "Houston", "addressRegion": "TX", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Houston"}, {"@type": "State", "name": "Texas"}], "founder": {"@type": "Person", "name": "Kiana Archer"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Custom etched valve tags"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Etched equipment ID tags"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Panel nameplates and legend plates"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Stock numbered valve tag sets"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* VOICE: shop-floor practical, a tool for contractors at closeout
+   IDEA: the framed valve chart that hangs in a mechanical room
+   PICTURE: the live chart itself, with a brass tag showing the first tag
+   COLOUR/TYPE: Archer Marking ink, paper and brass; Oswald heads, Plex body, Plex Mono tag numbers
+   LAYOUT: editor first (it is the tool), chart preview beside it on wide screens, order panel last */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#121416);--card:light-dark(#fff,#1B1E21);--ink:light-dark(#1B1E21,#ECEAE6);--muted:light-dark(#555B61,#A6ABB0);--line:light-dark(#C7CBCF,#33383D);--steel:light-dark(#E3E5E7,#24282C);--brass:#C9A46E;--brass-d:light-dark(#8A6A35,#D9B77F);--head:#1B1E21}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid var(--brass-d);outline-offset:2px}
+.btn{min-height:44px;padding:10px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--brass);border-color:var(--brass);color:#1B1E21}.btn.dark{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="wrap header-row">
-<a class="brand" href="index.html" aria-label="Archer Marking home">
-<img src="icon-180.png" width="48" height="48" alt="">
-<span class="brand-text"><span class="brand-name">Archer Marking</span><span class="brand-sub">Industrial ID · Houston</span></span>
-</a>
-<nav class="site-nav" aria-label="Main"><a href="products.html">Products</a><a href="how-to-order.html">How to order</a><a href="about.html">About</a><a href="valve-schedule.html">Valve chart builder</a><a class="btn btn-small" href="quote.html">Request a quote</a></nav>
-</div>
-</header>
-<main id="main">
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<div class="label label-brass">Industrial ID · Houston, Texas</div>
-<h1>Valve tags, nameplates &amp; safety labels.</h1>
-<p class="lead">Custom etched identification for contractors, panel builders and facilities. Houston-based. Shipped fast.</p>
-<div class="actions">
-<a class="btn btn-brass" href="quote.html">Request a quote</a>
-<a class="btn btn-ghost" href="products.html">See products</a>
-</div>
-</div>
-<img class="hero-logo" src="logo.png" width="320" height="320" alt="Archer Marking hex tag logo">
-</div>
+
+<style>
+.top{background:var(--head);color:#ECEAE6;border-bottom:4px solid var(--brass)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}
+.brand b{font:700 20px Oswald,sans-serif;letter-spacing:.02em;display:block}.brand small{color:#B9BDC1;font-size:13px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px}.top nav a{color:#ECEAE6;font-size:15px}
+.intro{padding:28px 0 8px}.intro h1{font-size:clamp(32px,5vw,48px)}.intro p{max-width:68ch;color:var(--muted);margin:0}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="40" height="44" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 3 95 29v52L50 107 5 81V29z" fill="#ECEAE6"/><path d="M50 9 89 32v46L50 101 11 78V32z" fill="#1B1E21"/><circle cx="50" cy="24" r="6" fill="#ECEAE6"/><text x="50" y="76" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="38" fill="#ECEAE6">AM</text></svg>
+<span><b>Archer Marking</b><small>Valve Schedule Builder · free</small></span></a>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="products.html">Products</a><a href="how-to-order.html">How to order</a><a href="quote.html">Request a quote</a></nav>
+</div></header>
+
+<main>
+<section class="wrap intro">
+<h1>Build your valve chart in minutes</h1>
+<p>List each valve, and the tool numbers them by system (CW-001, HW-001…). Print the chart for closeout, copy it into Excel, or send the list to us and get a quote for matching tags. Your work saves in this browser.</p>
 </section>
 
-<section class="band">
-<div class="wrap">
-<div class="label">What we make</div>
-<h2>Built from your list, checked piece by piece</h2>
-<div class="cards">
-<article class="card tag">
-<h3><a href="products.html#valve-tags">Valve tags</a></h3>
-<p>Etched stainless steel, brass and aluminum tags, numbered to match your valve schedule. Bead chain, S-hooks or ties included.</p>
-</article>
-<article class="card tag">
-<h3><a href="products.html#equipment-tags">Equipment ID tags</a></h3>
-<p>Durable ID tags for pumps, motors, air handlers and instruments, made to the tag numbers on your drawings or maintenance system.</p>
-</article>
-<article class="card tag">
-<h3><a href="products.html#nameplates">Panel nameplates</a></h3>
-<p>Etched nameplates and legend plates for electrical and control panels, cut to the sizes and text on your drawings.</p>
-</article>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px)}
+.card h2{font-size:24px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.note{font-size:14px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 12px}
+.bar .f{width:auto;flex:1 1 150px}
+.sample{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--steel);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.sample[hidden]{display:none}
+table.ed{border-collapse:collapse;width:100%;min-width:980px}
+.ed select[data-k=type]{width:120px}.ed select[data-k=pos]{width:100px}.ed select[data-k=sys]{width:200px}
+.ed th{font-size:13px;text-align:left;color:var(--muted);padding:6px 4px;border-bottom:2px solid var(--ink)}
+.ed td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ed input,.ed select{min-height:40px;padding:6px 8px}
+.tagno{font:600 15px "IBM Plex Mono",monospace;white-space:nowrap;padding-inline:6px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ic{min-height:40px;min-width:40px;border:1px solid var(--line);background:transparent;border-radius:6px;cursor:pointer}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.imp{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:4px 0 14px}
+.imp.drag{border-color:var(--brass-d);background:var(--steel)}
+.imp b{font-family:Oswald,sans-serif;font-size:18px;font-weight:500}
+.imp .grow{flex:1 1 260px}
+.imp input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.imp select{width:auto;min-width:150px}
+</style>
+<div class="wrap grid">
+<section class="card" aria-labelledby="ed-h">
+<h2 id="ed-h">1. Project and valves</h2>
+<div class="fields">
+<div><label for="p-name">Project</label><input id="p-name" data-p="name" placeholder="Project name"></div>
+<div><label for="p-bldg">Building / area</label><input id="p-bldg" data-p="bldg" placeholder="Building, floor or area"></div>
+<div><label for="p-co">Prepared by (company)</label><input id="p-co" data-p="co" placeholder="Your company"></div>
+<div><label for="p-date">Date</label><input id="p-date" data-p="date" type="date"></div>
 </div>
-<p class="more">No list yet? <a href="products.html#stock-tags">Stock numbered valve tag sets</a> are available to order.</p>
+<div class="bar">
+<div class="f"><label for="mode">Numbering</label><select id="mode"><option value="sys">By system (CW-001, HW-001)</option><option value="all">One sequence (001, 002…)</option><option value="keep">Keep my own tag numbers</option></select></div>
+<div class="f" style="flex:0 1 110px"><label for="start">Start at</label><input id="start" type="number" min="0" value="1" inputmode="numeric"></div>
 </div>
+<div class="bar">
+<div class="f"><label for="add-sys">Add valves for system</label><select id="add-sys"></select></div>
+<div class="f" style="flex:0 1 96px"><label for="add-n">How many</label><input id="add-n" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
+<button class="btn dark" id="add">Add valves</button>
+<button class="btn" id="sort">Sort by system</button>
+<button class="btn" id="new">Start a new chart</button>
+</div>
+<div class="imp" id="imp">
+<div class="grow"><b>Already have a valve list?</b><div class="note">Import an Excel (.xlsx, .xls) or CSV file. Your file stays on your computer; we read it right here in the page. Rather just send it? <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you">Email your spreadsheet to us</a> (quotes@archermarking.com).</div></div>
+<select id="imp-how" aria-label="Replace or add"><option value="replace">Replace my list</option><option value="add">Add to my list</option></select>
+<label class="btn dark" for="imp-file" style="margin:0">Choose file</label><input id="imp-file" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+<p class="note" id="imp-msg" role="status" aria-live="polite" style="flex-basis:100%;margin:0"></p>
+</div>
+<p class="note" id="saved" style="margin:-4px 0 12px">Your chart saves automatically on this device, so you can close the page and pick up later. Use <strong>Start a new chart</strong> to clear it.</p>
+<div class="sample" id="sample"><span>You're looking at a sample project so you can see how it works.</span><button class="btn" id="clear-sample">Clear it and start mine</button></div>
+<div class="scroll"><table class="ed"><thead><tr><th>Tag</th><th>System</th><th>Size</th><th>Type</th><th>Location</th><th>Serves</th><th>Normal</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="undo-line" hidden><span id="undo-txt"></span> <button class="btn" id="undo">Undo</button></p>
 </section>
 
-<section class="band band-steel">
-<div class="wrap">
-<div class="label">How it works</div>
-<h2>Four steps, no surprises</h2>
-<ol class="steps">
-<li><strong>Send your list.</strong> Email your valve schedule, panel list or drawings. Excel or CSV is fastest.</li>
-<li><strong>Get a quote.</strong> Price, materials and turnaround, usually within one business day.</li>
-<li><strong>Approve the proof.</strong> Nothing is made until you sign off on the exact text.</li>
-<li><strong>Receive your order.</strong> Counted, checked against your list, and shipped or delivered in 5–7 business days.</li>
-</ol>
+<style>
+.chart{max-width:1000px;background:#fff;color:#1B1E21;border:6px solid #1B1E21;border-radius:4px;padding:18px;box-shadow:0 10px 0 -4px rgba(0,0,0,.12)}
+.chart-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:3px solid #1B1E21;padding-bottom:10px;margin-bottom:10px}
+.chart h3{font-size:26px;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.chart .meta{font-size:13px;color:#4A4F55}
+.vc{border-collapse:collapse;width:100%;font-size:14px}
+.vc th{text-align:left;border-bottom:1.5px solid #1B1E21;padding:4px 6px;font-size:12px}
+.vc td{border-bottom:1px solid #D5D8DB;padding:4px 6px}
+.vc td:first-child{font:600 13px "IBM Plex Mono",monospace;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:10px;color:#4A4F55}
+.side{display:grid;gap:14px}
+.counts{display:flex;flex-wrap:wrap;gap:8px}.counts span{background:var(--steel);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media print{.top,.intro,.ed-wrap,#ed-h,.card:not(.chart-card),.acts,.order,footer,.sample{display:none!important}.grid{display:block}.chart-card{border:0;padding:0}.side{position:static}body{background:#fff}}
+</style>
+<aside class="side">
+<section class="card chart-card" aria-labelledby="pv-h">
+<h2 id="pv-h">2. Your valve chart</h2>
+<div class="chart" id="chart">
+<div class="chart-top"><div><h3>Valve chart</h3><div class="meta" id="c-meta"></div></div><svg id="tag" width="92" height="98" viewBox="0 0 92 98" role="img" aria-label="Sample brass valve tag"></svg></div>
+<div class="scroll"><table class="vc"><thead><tr><th>Tag</th><th>Service</th><th>Size</th><th>Type</th><th>Location</th><th>Normal</th></tr></thead><tbody id="c-rows"></tbody></table></div>
+<div class="legend" id="c-leg"></div>
 </div>
+<p class="counts" id="counts" style="margin-top:12px"></p>
+<div class="acts"><button class="btn" id="print">Print chart</button><button class="btn" id="csv">Download CSV</button><button class="btn" id="copy">Copy for Excel</button></div>
+<p class="note" id="act-msg" role="status" aria-live="polite"></p>
 </section>
+</aside>
+</div>
 
-<section class="band">
-<div class="wrap two-col">
+<style>
+.order{background:var(--head);color:#ECEAE6;padding:clamp(28px,4vw,56px) 0;margin-top:12px}
+.order .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
+@media(max-width:860px){.order .in{grid-template-columns:minmax(0,1fr)}}
+.order h2{font-size:clamp(30px,4vw,42px)}.order p{color:#C9CDD1;max-width:60ch}
+.order input,.order select,.order textarea{background:#26292D;border-color:#454A50;color:#ECEAE6}
+.order label{color:#ECEAE6}
+.big{font:700 clamp(40px,6vw,64px)/1 Oswald,sans-serif;color:var(--brass)}
+#o-msg{min-height:1.5em;margin-top:10px;color:#ECEAE6}
+#o-fallback[hidden]{display:none}
+</style>
+<section class="order" aria-labelledby="o-h"><div class="wrap in">
 <div>
-<div class="label">Why Archer Marking</div>
-<h2>Small orders welcome. Accuracy guaranteed.</h2>
+<h2 id="o-h">3. Get tags for this exact list</h2>
+<p>Send the schedule and we'll quote tags that match it line for line: same numbers, same system legends. You'll get a quote within one business day and a proof to approve before anything is made.</p>
+<p><strong style="color:#ECEAE6">Have your own spreadsheet?</strong> <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you" style="color:var(--brass)">Email it to us</a> at quotes@archermarking.com and we'll quote straight from it.</p>
+<div class="big" id="o-count">0 tags</div>
+<p id="o-sys"></p>
 </div>
-<ul class="checks">
-<li><strong>Proof before production.</strong> You approve every line of text first.</li>
-<li><strong>Small custom orders welcome.</strong> One replacement tag or a full project package. Stock tag sets are sold by the set.</li>
-<li><strong>Fast turnaround.</strong> Standard 5–7 business days; rush on request.</li>
-<li><strong>Local.</strong> Houston-based, with local delivery available.</li>
-<li><strong>Our mistake, our cost.</strong> Any error on our part is remade free.</li>
-</ul>
+<form id="order" novalidate>
+<div class="fields">
+<div><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required></div>
+<div><label for="o-co">Company</label><input id="o-co" name="company" autocomplete="organization" required></div>
+<div><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div><label for="o-mat">Tag material</label><select id="o-mat" name="material"><option>Brass</option><option>304 stainless steel</option><option>Aluminum</option><option>Not sure, recommend one</option></select></div>
+<div><label for="o-size">Tag size</label><select id="o-size" name="tag_size"><option>1.5" round</option><option>2" round</option></select></div>
+<div><label for="o-need">Needed by</label><input id="o-need" name="needed_by" type="date"></div>
+<div><label for="o-att">Attachment</label><select id="o-att" name="attachment"><option>Bead chain</option><option>S-hooks</option><option>Cable ties</option><option>None</option></select></div>
 </div>
-</section>
-
-<section class="band" id="valve-chart-builder">
-<div class="wrap two-col">
-<div>
-<div class="label label-brass">Free tool</div>
-<h2>Build your valve chart for closeout</h2>
-</div>
-<div>
-<p>List your valves, and our free Valve Chart Builder numbers the tags by system (CW-001, HW-001, G-001), then prints a clean valve chart or copies it into Excel. When the list is ready, send it to us in one click for a quote on tags that match it line for line.</p>
-<a class="btn btn-brass" href="valve-schedule.html">Open the valve chart builder</a>
-<p style="margin-top:14px">Have your own spreadsheet? <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you">Email it to us</a> at quotes@archermarking.com.</p>
-</div>
-</div>
-</section>
-
-<section class="band band-steel">
-<div class="wrap">
-<div class="label">Who we serve</div>
-<p class="serve">Mechanical &amp; electrical contractors · Control-panel builders · Plant maintenance teams · Hospitals &amp; universities · Commercial buildings</p>
-</div>
-</section>
-<section class="band band-dark">
-<div class="wrap cta">
-<div>
-<h2>Have a valve schedule or panel list?</h2>
-<p>Send it over. You'll get a quote and a proof to approve before anything is made.</p>
-</div>
-<a class="btn btn-brass" href="quote.html">Request a quote</a>
-</div>
-</section>
+<div style="margin-top:12px"><label for="o-notes">Anything else</label><textarea id="o-notes" name="notes" rows="3" placeholder="Delivery address, spec section, deadline…"></textarea></div>
+<div class="acts" style="margin-top:14px"><button class="btn pri" type="submit" id="o-send">Send my list for a quote</button></div>
+<p id="o-msg" role="status" aria-live="polite"></p>
+<div id="o-fallback" hidden><p>Or email the list to quotes@archermarking.com (<a href="mailto:quotes@archermarking.com" style="color:var(--brass)">open email</a>). Use Copy for Excel above to paste it in.</p></div>
+</form>
+</div></section>
 </main>
-<footer class="site-footer">
-<div class="wrap footer-grid">
-<div>
-<div class="footer-name">Archer Marking</div>
-<p>Valve tags, nameplates and safety labels.<br>Houston-based. Shipped fast.</p>
-</div>
-<div>
-<div class="label">Contact</div>
-<p>Houston, Texas<br><a href="tel:+18325261334">832-526-1334</a><br><a href="mailto:quotes@archermarking.com">quotes@archermarking.com</a></p>
-</div>
-<div>
-<div class="label">Pages</div>
-<p><a href="products.html">Products</a><br><a href="how-to-order.html">How to order</a><br><a href="about.html">About</a><br><a href="valve-schedule.html">Free valve chart builder</a><br><a href="quote.html">Request a quote</a></p>
-</div>
-</div>
-<div class="wrap footer-legal">© 2026 Archer Marking LLC, a Texas limited liability company.</div>
-</footer>
+
+<footer class="wrap" style="padding-block:24px;font-size:14px;color:var(--muted)">Archer Marking LLC · Houston-based · <a href="tel:+18325261334" style="color:inherit">832-526-1334</a> · quotes@archermarking.com</footer>
+
+<script src="valve-import.js"></script>
+<script>
+{
+const FORM='https://formspree.io/f/mjyypayj', KEY='am-valve-schedule-v1';
+const SYS=[['CW','Domestic cold water','#00A05A'],['HW','Domestic hot water','#00A05A'],['HWR','Domestic hot water return','#00A05A'],['CHS','Chilled water supply','#00A05A'],['CHR','Chilled water return','#00A05A'],['HHS','Heating hot water supply','#00A05A'],['HHR','Heating hot water return','#00A05A'],['CD','Condenser water','#00A05A'],['G','Natural gas','#E0B400'],['STM','Steam','#E0B400'],['CND','Steam condensate','#E0B400'],['FP','Fire protection','#D4262B'],['CA','Compressed air','#1F5FD6'],['IRR','Irrigation','#00A05A']];
+const TYPES=['Ball','Butterfly','Gate','Globe','Check','Balancing','Plug','Other'];
+const SIZES=['1/2"','3/4"','1"','1-1/4"','1-1/2"','2"','2-1/2"','3"','4"','6"','8"','10"','12"'];
+const sysOf=c=>SYS.find(s=>s[0]===c)||[c,c,'#777'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let uid=1;const nv=(o={})=>({id:uid++,sys:'CW',size:'1"',type:'Ball',loc:'',serves:'',pos:'Open',...o});
+const sample=()=>({sample:true,mode:'sys',start:1,p:{name:'Westpark Medical Office',bldg:'Level 1 mechanical room',co:'',date:today()},v:[
+nv({sys:'CW',size:'3"',type:'Ball',loc:'Mech room 101',serves:'Building main shut-off'}),nv({sys:'CW',size:'1-1/2"',type:'Ball',loc:'Ceiling above corridor 110',serves:'East restrooms'}),nv({sys:'CW',size:'1"',type:'Ball',loc:'Ceiling above suite 120',serves:'Break room'}),nv({sys:'HW',size:'1-1/2"',type:'Ball',loc:'Mech room 101',serves:'Water heater WH-1 outlet'}),nv({sys:'HWR',size:'3/4"',type:'Balancing',loc:'Mech room 101',serves:'Recirc pump P-1',pos:'Open'}),nv({sys:'G',size:'1-1/4"',type:'Plug',loc:'Roof, north side',serves:'RTU-1 and RTU-2'}),nv({sys:'G',size:'3/4"',type:'Ball',loc:'Mech room 101',serves:'Water heater WH-1'}),nv({sys:'FP',size:'4"',type:'Butterfly',loc:'Fire riser room',serves:'Riser 1 control valve',pos:'Open'})]});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.v))S=sample(); else S.v.forEach(x=>{uid=Math.max(uid,x.id+1)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const tags=()=>{const st=Math.max(0,parseInt(S.start)||0),c={};let n=st;return S.v.map(x=>{let k;if(S.mode==='keep'&&x.tag)return x.tag;if(S.mode!=='all'){c[x.sys]=(c[x.sys]??st);k=c[x.sys]++;return x.sys+'-'+String(k).padStart(3,'0')}return String(n++).padStart(3,'0')})};
+const opt=(arr,val)=>arr.map(a=>{const[v,t]=Array.isArray(a)?[a[0],a[0]+' · '+a[1]]:[a,a];return `<option value="${esc(v)}"${v===val?' selected':''}>${esc(t)}</option>`}).join('');
+
+function renderRows(){const t=tags();
+ $('rows').innerHTML=S.v.length?S.v.map((x,i)=>`<tr data-id="${x.id}"><td class="tagno"><span class="chip" style="background:${sysOf(x.sys)[2]}"></span>${esc(t[i])}</td>
+ <td><select data-k="sys" aria-label="System">${opt(SYS.some(s=>s[0]===x.sys)?SYS:[...SYS,[x.sys,'Custom']],x.sys)}</select></td>
+ <td><input data-k="size" list="sizes" value="${esc(x.size)}" aria-label="Size" style="width:84px"></td>
+ <td><select data-k="type" aria-label="Valve type">${opt(TYPES.includes(x.type)?TYPES:[...TYPES,x.type],x.type)}</select></td>
+ <td><input data-k="loc" value="${esc(x.loc)}" aria-label="Location" placeholder="Room or area"></td>
+ <td><input data-k="serves" value="${esc(x.serves)}" aria-label="Serves" placeholder="What it shuts off"></td>
+ <td><select data-k="pos" aria-label="Normal position">${opt(['Open','Closed'],x.pos)}</select></td>
+ <td style="white-space:nowrap"><button class="ic" data-a="dup" aria-label="Duplicate row" title="Duplicate">⧉</button> <button class="ic" data-a="del" aria-label="Delete row" title="Delete">✕</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">No valves yet. Pick a system above and click Add valves.</td></tr>`;}
+
+const cleanServes=x=>{const n=sysOf(x.sys)[1],v=String(x.serves||'').trim();return v.toLowerCase().startsWith(n.toLowerCase())?v.slice(n.length).replace(/^[\s\-—–:,]+/,''):v};
+function renderChart(){const t=tags(),p=S.p;
+ $('c-meta').textContent=[p.name,p.bldg,p.co&&('Prepared by '+p.co),p.date].filter(Boolean).join(' · ')||'Add a project name above';
+ $('c-rows').innerHTML=S.v.map((x,i)=>`<tr><td>${esc(t[i])}</td><td>${esc(sysOf(x.sys)[1])}${cleanServes(x)?' — '+esc(cleanServes(x)):''}</td><td style="white-space:nowrap">${esc(x.size)}</td><td>${esc(x.type)}</td><td>${esc(x.loc)}</td><td>${esc(x.pos)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Your chart appears here.</td></tr>';
+ const used=[...new Set(S.v.map(x=>x.sys))];
+ $('c-leg').innerHTML=used.map(c=>`<span><span class="chip" style="background:${sysOf(c)[2]}"></span>${esc(c)} = ${esc(sysOf(c)[1])}</span>`).join('');
+ const f=S.v[0],num=f?(/-/.test(t[0])?t[0].split('-').pop():t[0]):'001',code=f?f.sys:'CW';
+ $('tag').innerHTML=`<defs><radialGradient id="br" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F1D9A6"/><stop offset=".6" stop-color="#C9A46E"/><stop offset="1" stop-color="#8A6A35"/></radialGradient></defs><ellipse cx="47" cy="53" rx="41" ry="41" fill="rgba(0,0,0,.18)"/><circle cx="45" cy="50" r="41" fill="url(#br)" stroke="#7A5C2C" stroke-width="2"/><circle cx="45" cy="21" r="5" fill="#fff" stroke="#7A5C2C" stroke-width="2"/><path d="M45 4 v12" stroke="#9AA0A6" stroke-width="3" stroke-dasharray="3 3"/><text x="45" y="52" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${code.length>2?18:22}" fill="#1B1E21">${esc(code)}</text><text x="45" y="77" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" fill="#1B1E21">${esc(num)}</text>`;
+ const cnt={};S.v.forEach(x=>cnt[x.sys]=(cnt[x.sys]||0)+1);
+ const pills=Object.entries(cnt).map(([k,v])=>`<span>${esc(k)}: ${v}</span>`).join('');
+ $('counts').innerHTML=pills;$('o-count').textContent=S.v.length+(S.v.length===1?' tag':' tags');
+ $('o-sys').textContent=Object.entries(cnt).map(([k,v])=>`${v} × ${k}`).join(', ');}
+
+function render(){renderRows();renderChart();$('sample').hidden=!S.sample;$('mode').value=S.mode;$('start').value=S.start;
+ document.querySelectorAll('[data-p]').forEach(i=>i.value=S.p[i.dataset.p]||'');}
+const touch=()=>{if(S.sample){S.sample=false;$('sample').hidden=true}save()};
+
+$('add-sys').innerHTML=opt(SYS,'CW');
+document.body.insertAdjacentHTML('beforeend','<datalist id="sizes">'+SIZES.map(s=>`<option value="${esc(s)}">`).join('')+'</datalist>');
+
+$('rows').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const x=S.v.find(v=>v.id==el.closest('tr').dataset.id);x[k]=el.value;touch();
+ renderChart();if(k==='sys'){renderRows();const f=document.querySelector(`tr[data-id="${x.id}"] [data-k=sys]`);f&&f.focus()}});
+let last=null;
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=+b.closest('tr').dataset.id,i=S.v.findIndex(v=>v.id===id);
+ if(b.dataset.a==='dup'){S.v.splice(i+1,0,nv({...S.v[i],id:undefined}));S.v[i+1].id=uid++}
+ else{last={x:S.v[i],i};S.v.splice(i,1);$('undo-txt').textContent='Removed a valve.';$('undo-line').hidden=false}
+ touch();renderRows();renderChart()});
+$('undo').onclick=()=>{if(last){S.v.splice(last.i,0,last.x);last=null;$('undo-line').hidden=true;save();renderRows();renderChart()}};
+$('add').onclick=()=>{const n=Math.min(500,Math.max(1,parseInt($('add-n').value)||1)),sys=$('add-sys').value;
+ let at=-1;S.v.forEach((x,i)=>{if(x.sys===sys)at=i});const items=Array.from({length:n},()=>nv({sys}));
+ if(at<0)S.v.push(...items);else S.v.splice(at+1,0,...items);touch();renderRows();renderChart();
+ const r=document.querySelector(`tr[data-id="${items[0].id}"] [data-k=loc]`);r&&r.focus()};
+$('sort').onclick=()=>{const o=SYS.map(s=>s[0]),rk=c=>{const i=o.indexOf(c);return i<0?999:i},t0=tags(),tg=new Map(S.v.map((x,i)=>[x.id,t0[i]]));
+ const before=S.v.map(x=>x.id).join();
+ S.v.sort((a,b)=>rk(a.sys)-rk(b.sys)||a.sys.localeCompare(b.sys)||(S.mode==='keep'?String(tg.get(a.id)).localeCompare(String(tg.get(b.id)),undefined,{numeric:true}):0));
+ const same=before===S.v.map(x=>x.id).join();touch();renderRows();renderChart();
+ $('imp-msg').textContent=same?'Your valves are already grouped by system.':'Sorted '+S.v.length+' valves by system: '+[...new Set(S.v.map(x=>x.sys))].join(', ')+'.'};
+$('mode').onchange=e=>{S.mode=e.target.value;touch();renderRows();renderChart()};
+$('start').oninput=e=>{S.start=e.target.value;touch();renderRows();renderChart()};
+document.querySelectorAll('[data-p]').forEach(i=>i.addEventListener('input',()=>{S.p[i.dataset.p]=i.value;touch();renderChart()}));
+let armed=null;
+$('new').onclick=()=>{const b=$('new');if(!armed){b.textContent='Click again to clear this chart';b.classList.add('dark');armed=setTimeout(()=>{armed=null;b.textContent='Start a new chart';b.classList.remove('dark')},4000);return}
+ clearTimeout(armed);armed=null;b.textContent='Start a new chart';b.classList.remove('dark');last=null;$('undo-line').hidden=true;
+ S={sample:false,mode:'sys',start:1,p:{name:'',bldg:'',co:'',date:today()},v:[]};save();render();$('imp-msg').textContent='';$('p-name').focus()};
+$('clear-sample').onclick=()=>{S={sample:false,mode:'sys',start:1,p:{name:'',bldg:'',co:'',date:today()},v:[]};save();render();$('p-name').focus()};
+
+const csv=()=>{const t=tags(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ return [['Tag','System','Service','Size','Type','Location','Serves','Normal position'],...S.v.map((x,i)=>[t[i],x.sys,sysOf(x.sys)[1],x.size,x.type,x.loc,x.serves,x.pos])].map(r=>r.map(q).join(',')).join('\n')};
+const tsv=()=>{const t=tags();return [['Tag','Service','Size','Type','Location','Serves','Normal'],...S.v.map((x,i)=>[t[i],sysOf(x.sys)[1],x.size,x.type,x.loc,x.serves,x.pos])].map(r=>r.join('\t')).join('\n')};
+const msg=m=>{$('act-msg').textContent=m};
+$('print').onclick=()=>{try{window.print()}catch(e){msg('Printing is blocked here. Open the page on archermarking.com to print.')}};
+$('csv').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download=(S.p.name||'valve-schedule').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove();msg('CSV downloaded. If nothing appeared, use Copy for Excel.')}catch(e){msg('Download is blocked here. Use Copy for Excel instead.')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(tsv());msg('Copied. Paste into Excel or Google Sheets.')}catch(e){msg('Copy was blocked. Select the chart and copy it instead.')}};
+
+$('order').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('o-msg');$('o-fallback').hidden=true;
+ if(!S.v.length){m.textContent='Add at least one valve first.';return}
+ for(const id of ['o-name','o-co','o-email']){const el=$(id);if(!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){m.textContent='Please fill in your name, company and a valid email.';el.focus();return}}
+ const cnt={};S.v.forEach(x=>cnt[x.sys]=(cnt[x.sys]||0)+1);const t=tags(),val=id=>$(id).value;
+ const lines=S.v.map((x,i)=>{const bits=[sysOf(x.sys)[1]+' ('+x.sys+')',[x.size,x.type&&x.type.toLowerCase()+' valve'].filter(Boolean).join(' '),x.loc&&('at '+x.loc),cleanServes(x)&&('serves '+cleanServes(x)),'normally '+x.pos.toLowerCase()].filter(Boolean);return `${i+1}. ${t[i]} — ${bits.join(', ')}`}).join('\n');
+ const fd=window.amFormData([
+  ['_subject','Valve tag quote: '+(val('o-co')||val('o-name'))+(S.p.name?' – '+S.p.name:'')],
+  ['Request','Valve tags from the Valve Chart Builder'],
+  ['Customer name',val('o-name')],['Company',val('o-co')],['email',val('o-email')],['Phone',window.amNicePhone(val('o-phone'))],
+  ['Project',[S.p.name,S.p.bldg].filter(Boolean).join(' – ')],['Chart prepared by',S.p.co],
+  ['Tags requested',S.v.length+' ('+Object.entries(cnt).map(([k,v])=>`${k}: ${v}`).join(', ')+')'],
+  ['Tag material',val('o-mat')],['Tag size',val('o-size')],['Attachment',val('o-att')],['Needed by',window.amNiceDate(val('o-need'))],
+  ['Numbering',{sys:'By system (CW-001, HW-001)',all:'One sequence (001, 002)',keep:"Customer's own tag numbers"}[S.mode]],
+  ['Tag list',lines],['Notes',val('o-notes')]]);
+ $('o-send').disabled=true;m.textContent='Sending…';
+ try{const r=await fetch(FORM,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+  m.textContent='Sent. We\'ll reply with a quote within one business day.';f.reset()}
+ catch(err){m.textContent='We couldn\'t send it from here.';$('o-fallback').hidden=false}
+ finally{$('o-send').disabled=false}});
+
+
+const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9#]+/g,' ').trim();
+const COLS={tag:['tag','tag no','tag #','tag number','tag num','valve no','valve #','valve number','valve tag','no','number','#'],sys:['system','sys','system code','service code','pipe system'],serves:['serves','service','description','desc','function','equipment','purpose','area served','notes'],size:['size','valve size','pipe size','dia','diameter'],type:['type','valve type','style','valve'],loc:['location','loc','room','area','where'],pos:['normal','normal position','position','n o n c','status','normally']};
+function mapHead(row){const m={};row.forEach((h,i)=>{const n=norm(h);for(const k in COLS){if(m[k]==null&&COLS[k].includes(n)){m[k]=i;return}}for(const k in COLS){if(m[k]==null&&COLS[k].some(a=>a.length>3&&n.includes(a))){m[k]=i;return}}});return m}
+function sysFrom(v,tag){const n=norm(v);if(n){const byCode=SYS.find(s=>s[0].toLowerCase()===n.replace(/\s/g,''));if(byCode)return byCode[0];const byName=SYS.find(s=>n.includes(s[1].toLowerCase())||s[1].toLowerCase().includes(n));if(byName)return byName[0]}
+ const pre=String(tag||'').toUpperCase().match(/^([A-Z]{1,5})[\s\-]?\d/);if(pre)return pre[1];if(n)return String(v).trim().toUpperCase().slice(0,8);return 'CW'}
+function typeFrom(v){const n=norm(v);if(!n)return 'Ball';const t=TYPES.find(t=>n.includes(t.toLowerCase()));return t||String(v).trim().slice(0,20)}
+function posFrom(v){return /clos|\bn\s*c\b|^nc$/i.test(String(v||''))?'Closed':'Open'}
+function importRows(rows,fname){let hi=-1,m={};for(let i=0;i<Math.min(rows.length,15);i++){const mm=mapHead(rows[i]);if(Object.keys(mm).length>=2){hi=i;m=mm;break}}
+ if(hi<0)return {err:'We couldn\'t find column headings. Add a top row with headings like Tag, System, Size, Type, Location, Serves, then try again.'};
+ const g=(r,k)=>m[k]==null?'':(r[m[k]]||'');
+ const out=rows.slice(hi+1).filter(r=>r.some(c=>c)).slice(0,2000).map(r=>{const tag=g(r,'tag');return nv({tag:tag||undefined,sys:m.sys!=null&&g(r,'sys')?sysFrom(g(r,'sys'),tag):sysFrom(/^[A-Za-z]{1,5}[\s\-]?\d/.test(tag)?'':g(r,'serves').split(/[—–-]/)[0],tag),size:g(r,'size')||'',type:typeFrom(g(r,'type')),loc:g(r,'loc'),serves:g(r,'serves'),pos:posFrom(g(r,'pos'))})});
+ if(!out.length)return {err:'The file has headings but no valve rows under them.'};
+ const hasTags=out.some(x=>x.tag);
+ if($('imp-how').value==='replace'){S.v=out;if(S.sample){S.p={name:(fname||'').replace(/\.[^.]+$/,''),bldg:'',co:'',date:today()}}}else S.v.push(...out);
+ if(hasTags)S.mode='keep';S.sample=false;save();render();
+ const missed=Object.keys(COLS).filter(k=>m[k]==null&&k!=='tag'&&!(k==='sys'&&hasTags)).map(k=>({sys:'System',serves:'Serves',size:'Size',type:'Type',loc:'Location',pos:'Normal'}[k]));
+ return {ok:`Imported ${out.length} valve${out.length===1?'':'s'} from ${fname}.`+(hasTags?' Your own tag numbers are kept (you can switch numbering above).':'')+(missed.length?` No column found for: ${missed.join(', ')}. Fill those in below.`:' Check the rows below.')}}
+async function handleFile(file){const im=$('imp-msg');if(!file)return;im.textContent='Reading '+file.name+'…';
+ try{const r=await window.amReadSheet(file);const res=importRows(r.rows,file.name);im.textContent=res.err||res.ok}
+ catch(e){im.textContent=e.message==='big'?'That file is over 10 MB. Save just the valve list as a CSV and try again.':(window.amReadSheet?'We couldn\'t read that file. Try saving it as .xlsx or .csv.':'The file reader didn\'t load. Check your connection and try again.')}
+ $('imp-file').value=''}
+$('imp-file').addEventListener('change',e=>handleFile(e.target.files[0]));
+const ib=$('imp');['dragenter','dragover'].forEach(t=>ib.addEventListener(t,e=>{e.preventDefault();ib.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>ib.addEventListener(t,e=>{e.preventDefault();ib.classList.remove('drag')}));
+ib.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+
+render();
+}
+</script>
 <script src="email-chooser.js"></script>
 </body>
 </html>
