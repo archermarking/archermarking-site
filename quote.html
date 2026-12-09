@@ -97,7 +97,15 @@
     }
     e.preventDefault();
     status.textContent='Sending…';
-    fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+    var v=function(id){var el=document.getElementById(id);return el?el.value:''};
+    var fd=window.amFormData?window.amFormData([
+      ['_subject','Quote request: '+(v('company')||v('name'))+(v('product')?' – '+v('product'):'')],
+      ['Customer name',v('name')],['Company',v('company')],['email',v('email')],['Phone',window.amNicePhone(v('phone'))],
+      ['Product',v('product')],['Approximate quantity',v('quantity')],['Material',v('material')||'Not sure'],
+      ['Needed by',window.amNiceDate(v('needed'))],['Project details',v('details')],
+      ['Attached file',v('attached-file')],['Tag list from attached file',v('attached-list')]
+    ]):new FormData(form);
+    fetch(form.action, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error(); form.reset(); status.textContent='Thanks! Your request was sent. We will reply within one business day.'; })
       .catch(function(){ status.textContent='Something went wrong. Please email quotes@archermarking.com instead.'; });
   });
@@ -132,7 +140,7 @@
     msg.textContent='Reading '+f.name+'…';
     window.amReadSheet(f).then(function(r){
       if(!r.rows.length){msg.textContent='That file looks empty. Try another, or describe the tags below.';return}
-      var rows=r.rows.slice(0,2000);ta.value=window.amRowsToCsv(rows);fn.value=f.name+(r.sheet?' ('+r.sheet+')':'');
+      var rows=r.rows.slice(0,2000);ta.value=window.amRowsToLines(rows);fn.value=f.name+(r.sheet?' ('+r.sheet+')':'');
       msg.textContent='Attached '+f.name+': '+rows.length+' rows. They will be sent with your request.';
     }).catch(function(e){msg.textContent=e&&e.message==='big'?'That file is over 10 MB. Save just the valve list as a CSV and try again.':'We couldn\'t read that file. Save it as .xlsx or .csv, or email it to quotes@archermarking.com.';});
   });

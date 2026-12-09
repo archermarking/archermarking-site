@@ -269,11 +269,17 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(tsv());msg('
 $('order').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('o-msg');$('o-fallback').hidden=true;
  if(!S.v.length){m.textContent='Add at least one valve first.';return}
  for(const id of ['o-name','o-co','o-email']){const el=$(id);if(!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){m.textContent='Please fill in your name, company and a valid email.';el.focus();return}}
- const fd=new FormData(f),cnt={};S.v.forEach(x=>cnt[x.sys]=(cnt[x.sys]||0)+1);
- fd.append('_subject','Valve tag quote from Schedule Builder: '+(S.p.name||'untitled project'));
- fd.append('product','Valve tags (Valve Schedule Builder)');fd.append('quantity',S.v.length);
- fd.append('project',[S.p.name,S.p.bldg].filter(Boolean).join(' / '));fd.append('numbering',{sys:'By system',all:'One sequence',keep:'Customer tag numbers'}[S.mode]);
- fd.append('tags_by_system',Object.entries(cnt).map(([k,v])=>`${k}: ${v}`).join(', '));fd.append('schedule_csv',csv());
+ const cnt={};S.v.forEach(x=>cnt[x.sys]=(cnt[x.sys]||0)+1);const t=tags(),val=id=>$(id).value;
+ const lines=S.v.map((x,i)=>{const bits=[sysOf(x.sys)[1]+' ('+x.sys+')',[x.size,x.type&&x.type.toLowerCase()+' valve'].filter(Boolean).join(' '),x.loc&&('at '+x.loc),cleanServes(x)&&('serves '+cleanServes(x)),'normally '+x.pos.toLowerCase()].filter(Boolean);return `${i+1}. ${t[i]} — ${bits.join(', ')}`}).join('\n');
+ const fd=window.amFormData([
+  ['_subject','Valve tag quote: '+(val('o-co')||val('o-name'))+(S.p.name?' – '+S.p.name:'')],
+  ['Request','Valve tags from the Valve Chart Builder'],
+  ['Customer name',val('o-name')],['Company',val('o-co')],['email',val('o-email')],['Phone',window.amNicePhone(val('o-phone'))],
+  ['Project',[S.p.name,S.p.bldg].filter(Boolean).join(' – ')],['Chart prepared by',S.p.co],
+  ['Tags requested',S.v.length+' ('+Object.entries(cnt).map(([k,v])=>`${k}: ${v}`).join(', ')+')'],
+  ['Tag material',val('o-mat')],['Tag size',val('o-size')],['Attachment',val('o-att')],['Needed by',window.amNiceDate(val('o-need'))],
+  ['Numbering',{sys:'By system (CW-001, HW-001)',all:'One sequence (001, 002)',keep:"Customer's own tag numbers"}[S.mode]],
+  ['Tag list',lines],['Notes',val('o-notes')]]);
  $('o-send').disabled=true;m.textContent='Sending…';
  try{const r=await fetch(FORM,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;
   m.textContent='Sent. We\'ll reply with a quote within one business day.';f.reset()}
