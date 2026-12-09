@@ -97,6 +97,7 @@ table.ed{border-collapse:collapse;width:100%;min-width:980px}
 <div class="f" style="flex:0 1 96px"><label for="add-n">How many</label><input id="add-n" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
 <button class="btn dark" id="add">Add valves</button>
 <button class="btn" id="sort">Sort by system</button>
+<button class="btn" id="new">Start a new chart</button>
 </div>
 <div class="imp" id="imp">
 <div class="grow"><b>Already have a valve list?</b><div class="note">Import an Excel (.xlsx, .xls) or CSV file. Your file stays on your computer; we read it right here in the page. Rather just send it? <a href="mailto:quotes@archermarking.com?subject=Valve%20tag%20quote%20-%20spreadsheet%20attached&amp;body=Hi%20Archer%20Marking%2C%0A%0APlease%20quote%20tags%20for%20the%20attached%20valve%20list.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0ATag%20material%20%28brass%2C%20stainless%2C%20aluminum%20or%20not%20sure%29%3A%0ANeeded%20by%3A%0A%0A%28Remember%20to%20attach%20your%20Excel%20or%20CSV%20file.%29%0A%0AThank%20you">Email your spreadsheet to us</a> (quotes@archermarking.com).</div></div>
@@ -104,6 +105,7 @@ table.ed{border-collapse:collapse;width:100%;min-width:980px}
 <label class="btn dark" for="imp-file" style="margin:0">Choose file</label><input id="imp-file" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
 <p class="note" id="imp-msg" role="status" aria-live="polite" style="flex-basis:100%;margin:0"></p>
 </div>
+<p class="note" id="saved" style="margin:-4px 0 12px">Your chart saves automatically on this device, so you can close the page and pick up later. Use <strong>Start a new chart</strong> to clear it.</p>
 <div class="sample" id="sample"><span>You're looking at a sample project so you can see how it works.</span><button class="btn" id="clear-sample">Clear it and start mine</button></div>
 <div class="scroll"><table class="ed"><thead><tr><th>Tag</th><th>System</th><th>Size</th><th>Type</th><th>Location</th><th>Serves</th><th>Normal</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note" id="undo-line" hidden><span id="undo-txt"></span> <button class="btn" id="undo">Undo</button></p>
@@ -242,10 +244,18 @@ $('add').onclick=()=>{const n=Math.min(500,Math.max(1,parseInt($('add-n').value)
  let at=-1;S.v.forEach((x,i)=>{if(x.sys===sys)at=i});const items=Array.from({length:n},()=>nv({sys}));
  if(at<0)S.v.push(...items);else S.v.splice(at+1,0,...items);touch();renderRows();renderChart();
  const r=document.querySelector(`tr[data-id="${items[0].id}"] [data-k=loc]`);r&&r.focus()};
-$('sort').onclick=()=>{const o=SYS.map(s=>s[0]);S.v.sort((a,b)=>((o.indexOf(a.sys)+99)%999)-((o.indexOf(b.sys)+99)%999));touch();renderRows();renderChart()};
+$('sort').onclick=()=>{const o=SYS.map(s=>s[0]),rk=c=>{const i=o.indexOf(c);return i<0?999:i},t0=tags(),tg=new Map(S.v.map((x,i)=>[x.id,t0[i]]));
+ const before=S.v.map(x=>x.id).join();
+ S.v.sort((a,b)=>rk(a.sys)-rk(b.sys)||a.sys.localeCompare(b.sys)||(S.mode==='keep'?String(tg.get(a.id)).localeCompare(String(tg.get(b.id)),undefined,{numeric:true}):0));
+ const same=before===S.v.map(x=>x.id).join();touch();renderRows();renderChart();
+ $('imp-msg').textContent=same?'Your valves are already grouped by system.':'Sorted '+S.v.length+' valves by system: '+[...new Set(S.v.map(x=>x.sys))].join(', ')+'.'};
 $('mode').onchange=e=>{S.mode=e.target.value;touch();renderRows();renderChart()};
 $('start').oninput=e=>{S.start=e.target.value;touch();renderRows();renderChart()};
 document.querySelectorAll('[data-p]').forEach(i=>i.addEventListener('input',()=>{S.p[i.dataset.p]=i.value;touch();renderChart()}));
+let armed=null;
+$('new').onclick=()=>{const b=$('new');if(!armed){b.textContent='Click again to clear this chart';b.classList.add('dark');armed=setTimeout(()=>{armed=null;b.textContent='Start a new chart';b.classList.remove('dark')},4000);return}
+ clearTimeout(armed);armed=null;b.textContent='Start a new chart';b.classList.remove('dark');last=null;$('undo-line').hidden=true;
+ S={sample:false,mode:'sys',start:1,p:{name:'',bldg:'',co:'',date:today()},v:[]};save();render();$('imp-msg').textContent='';$('p-name').focus()};
 $('clear-sample').onclick=()=>{S={sample:false,mode:'sys',start:1,p:{name:'',bldg:'',co:'',date:today()},v:[]};save();render();$('p-name').focus()};
 
 const csv=()=>{const t=tags(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -300,5 +310,6 @@ ib.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
 render();
 }
 </script>
+<script src="email-chooser.js"></script>
 </body>
 </html>
